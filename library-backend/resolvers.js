@@ -25,7 +25,13 @@ const resolvers = {
       if (args.genre) {
         query.genres = args.genre;
       }
-      return await Book.find(query).populate('author');
+      const books = await Book.find(query).populate('author');
+      console.log(
+        books
+          .filter((b) => !b.author)
+          .map((b) => ({ id: b._id, title: b.title })),
+      );
+      return books;
     },
 
     allAuthors: async () => Author.find({}),
@@ -79,7 +85,6 @@ const resolvers = {
         author.bookCount = author.bookCount + 1;
         await author.save();
       } else {
-        console.log(`Not incrementing book count: ${author}`);
         author = new Author({ name: args.author, bookCount: 1 });
         try {
           await author.save();
