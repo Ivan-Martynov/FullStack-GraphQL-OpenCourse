@@ -18,7 +18,7 @@ const resolvers = {
     me: (_root, _args, context) => context.currentUser,
   },
   Person: {
-    address: ({ street, city }) => {
+    address: async ({ street, city }) => {
       return { street, city };
     },
   },
